@@ -119,9 +119,10 @@ python <skill-dir>/scripts/export_pdf.py --slides-dir <path-to-pngs> --out <path
 ```
 Uses ReportLab to package the slides into a lossless 4:5 presentation PDF with embedded document metadata.
 
-**Headless Edge / Pillow Fallback (Windows / When Playwright Chromium or ReportLab Is Missing):**
-1. Isolate each `<section class="slide">` and render `1080×1350` PNGs via `msedge.exe --headless --disable-gpu --hide-scrollbars --window-size=1080,1350 --screenshot="slide-<n>.png" "<slide-url>"`.
-2. **Never rely on `msedge --print-to-pdf` for the final LinkedIn PDF** (it can produce malformed/non-parsing PDFs). Always compile the multi-page PDF from the verified `slide-*.png` files using `scripts/export_pdf.py` (ReportLab) or Pillow (`imgs[0].save(out_pdf, "PDF", resolution=96.0, save_all=True, append_images=imgs[1:])`), and verify the resulting PDF parses cleanly before delivering.
+**Headless Edge Fallback (Windows / When Playwright Chromium Is Missing):**
+Use `@page { size: 1080px 1350px; margin: 0; }` with `.slide { width: 1080px; height: 1350px; break-after: page; }` and render via system `msedge.exe`:
+- Multi-page PDF: `msedge.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="<out>.pdf" "<url>"`
+- Individual PNGs: isolate each `<section class="slide">` and run `msedge.exe --headless --disable-gpu --hide-scrollbars --window-size=1080,1350 --screenshot="slide-<n>.png" "<slide-url>"`
 
 ---
 
