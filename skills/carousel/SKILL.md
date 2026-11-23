@@ -20,11 +20,13 @@ This skill automates the creation of **authentic, design-system-grounded SaaS ca
 
 ## 1. The Core Principles
 
-1. **Zero Hallucinated UI**: Every screen element, table, chart, or mobile view must be captured from the real application running locally, on staging, or from validated design-system HTML artboards.
-2. **Standard 4:5 Portrait Ratio**: All slides are sized at $1080 \times 1350\text{px}$ (rendered at $2\times$ scale: $2160 \times 2700\text{px}$). This occupies maximum screen real estate on mobile feeds.
+1. **Zero Hallucinated UI or Synthetic SVG Slop**: Every screen element, table, chart, or mobile view must be captured from the real application running locally, on staging, or from validated design-system HTML artboards. When illustrating real-world context or physical products, pair real app captures with **real photography** (via `image-generator` or real photos)—never hand-coded synthetic SVG diagrams.
+2. **Standard 4:5 Portrait Ratio**: All slides are sized at $1080 \times 1350\text{px}$ (rendered at $2\times$ scale: $2160 \times 2700\text{px}$ when using Playwright scale 2). This occupies maximum screen real estate on mobile feeds.
 3. **Design System Tokens**: Strictly adhere to the product’s color variables, surface backgrounds, borders, and typography scale.
-4. **Hero Dual-Mode Wipe**: On Slide 1, bridge the gap between light and dark users by showing both modes seamlessly blended with an organic circular arc mask.
-5. **Conversational SMM Closure**: The final slide must ask a focused, non-generic question to drive organic comment engagement.
+4. **SMM Middle-Ground Copy & Zero Pill Bloat**: Keep each slide scannable at `15–28` words total (a 6–9 word headline + 1 crisp 10–14 word sentence). Never add floating pill badges, redundant format chips, or decorative labels over photos/UI, and avoid fake/unnecessary CTA or comment buttons on the final slide.
+5. **Hero Dual-Mode Wipe (When Applicable)**: On Slide 1 of UI-focused releases, bridge light and dark modes with an organic circular arc mask; for story/problem-led decks, lead with an editorial product photo + dark gradient scrim.
+6. **Self-Contained `<agent-embed>` Previews**: When previewing inline in chat, resize images (`640px` wide) and embed them as `data:image/jpeg;base64,...` URIs so sandboxed iframes never show broken relative paths, and bump the HTML filename (`*-v2.html`, `*-v3.html`) on visual iterations to bypass webview caching.
+7. **Creator + End-User Critic Loop**: Before delivering, have a second agent inspect the generated slides as a skeptical end user to verify image integrity, word count, spotlight/annotation framing (no overlapping key UI cards or subjects), and zero pill bloat.
 
 ---
 
@@ -116,6 +118,11 @@ Run `scripts/export_pdf.py`:
 python <skill-dir>/scripts/export_pdf.py --slides-dir <path-to-pngs> --out <path-to-pdf>
 ```
 Uses ReportLab to package the slides into a lossless 4:5 presentation PDF with embedded document metadata.
+
+**Headless Edge Fallback (Windows / When Playwright Chromium Is Missing):**
+Use `@page { size: 1080px 1350px; margin: 0; }` with `.slide { width: 1080px; height: 1350px; break-after: page; }` and render via system `msedge.exe`:
+- Multi-page PDF: `msedge.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="<out>.pdf" "<url>"`
+- Individual PNGs: isolate each `<section class="slide">` and run `msedge.exe --headless --disable-gpu --hide-scrollbars --window-size=1080,1350 --screenshot="slide-<n>.png" "<slide-url>"`
 
 ---
 
