@@ -6,6 +6,7 @@ into any agent's skills directory.
 
 | Family | Skills | What it gives your agent |
 |---|---|---|
+| [`skills/brain-export/`](skills/brain-export/) | `brain-export` | Export finished conversations and their created artifacts (specs, plans, diagrams, screenshots) into your Obsidian knowledge base in clean standard English, with bidirectional wikilinks and index updates. |
 | [`skills/carousel/`](skills/carousel/) | `carousel` | Generate professional, design-system-grounded SaaS product carousels (LinkedIn PDF + Instagram PNGs) with authentic real-app screenshots, dual-mode circular arc wipes, and SMM copywriting. |
 | [`skills/coordinate/`](skills/coordinate/) | `coordinate` | Delegate implementation to cheap `opencode` agents and act as the reviewing tech lead — contract-first parallel work, verification gates, and a hard commit/push approval gate. |
 | [`skills/teams/`](skills/teams/) | `teams`, `setup-teams` | Drive Microsoft Teams (new web client) via the Playwright MCP and a real Chrome — read, catch up, send, quote-reply, react, @mention. No Microsoft Graph / API. |
@@ -19,7 +20,8 @@ Cross-agent (Claude Code, Cursor, Copilot / VS Code, Codex, Windsurf, OpenCode) 
 
 ```bash
 npx skills add bftelman/skills                    # everything
-npx skills add bftelman/skills -s carousel        # one skill
+npx skills add bftelman/skills -s brain-export    # one skill
+npx skills add bftelman/skills -s carousel
 npx skills add bftelman/skills -s coordinate
 npx skills add bftelman/skills -s teams
 npx skills add bftelman/skills -s ui-ux-designer
@@ -32,6 +34,8 @@ use their own path.
 
 Each family has its own `INSTALL.md` with prerequisites and first-run steps. Read it before first use:
 
+- **[skills/brain-export/INSTALL.md](skills/brain-export/INSTALL.md)** - point at your Obsidian vault
+  and enable the cross-agent end-of-conversation prompt rule.
 - **[skills/carousel/INSTALL.md](skills/carousel/INSTALL.md)** — needs Playwright, Pillow, and ReportLab.
 - **[skills/coordinate/INSTALL.md](skills/coordinate/INSTALL.md)** — needs the `opencode` CLI and a
   model provider.
@@ -40,12 +44,16 @@ Each family has its own `INSTALL.md` with prerequisites and first-run steps. Rea
 - **[skills/ui-ux-designer/INSTALL.md](skills/ui-ux-designer/INSTALL.md)** — needs Playwright and Chrome/Edge.
 
 Claude Code slash-command variants live in [`commands/`](commands/); copy them into `~/.claude/commands/`
-if you want `/carousel`, `/coordinate`, and `/setup-teams` as native commands.
+if you want `/brain-export`, `/carousel`, `/coordinate`, and `/setup-teams` as native commands.
 
 ## Layout
 
 ```
 skills/
+  brain-export/
+    SKILL.md            # the skill
+    INSTALL.md
+    references/         # standard English note template, artifact bundling guide
   carousel/
     SKILL.md            # the skill
     INSTALL.md
